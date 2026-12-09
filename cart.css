@@ -1,0 +1,209 @@
+/* Vivaio Siracusa — "La tua lista" (carrello leggero)
+   File NUOVO, da aggiungere al sito ufficiale senza modificare gli altri file
+   tranne le 2 righe di inclusione in index.html (vedi README-INTEGRAZIONE.md).
+   Riprende le variabili già presenti in styles.css del sito ufficiale
+   (--forest #123728, --deep #0b241a, --cream #f4f0e5, --paper #fffdf7, ecc.)
+   e lo stile dei pulsanti esistenti. Nessuna immagine o logo viene toccata. */
+
+/* Pulsante in header — pill chiara, visibile sia sull'header trasparente
+   sopra l'hero scura (desktop) sia sull'header verde bosco (mobile). */
+.cart-button {
+  border: 1px solid rgba(255,255,255,.45);
+  background: #f5efdf;
+  color: #143626;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font: 700 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 7px 20px rgba(0,0,0,.13);
+}
+.cart-button:hover { transform: translateY(-1px); }
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fffdf4;
+  font-size: 11px;
+}
+
+/* Pulsante "+ Lista" sulle schede del catalogo (iniettato da cart.js).
+   La scheda ufficiale resta invariata: foto, categoria, nome,
+   "Disponibilità da confermare" e "Chiedi disponibilità" restano. */
+.card-add {
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fffdf4;
+  padding: 9px 13px;
+  font: 700 11px "DM Sans", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.card-add:hover { background: var(--deep); }
+.card-bottom { flex-wrap: wrap; }
+
+/* Pulsante "Aggiungi alla lista" nella finestra prodotto (iniettato da cart.js).
+   Il pulsante esistente "Richiedi su WhatsApp" resta invariato. */
+.dialog-add-list {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+/* Cassetto lista / carrello */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11,36,26,.55);
+  backdrop-filter: blur(3px);
+  z-index: 60;
+}
+.cart-overlay[hidden] { display: none; }
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  width: min(430px, 94vw);
+  background: var(--paper);
+  box-shadow: -20px 0 60px rgba(0,0,0,.25);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  overflow-y: auto;
+}
+.cart-drawer[hidden] { display: none; }
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.cart-head h2 { font-size: 30px; margin: 0; }
+.cart-close {
+  border: 0;
+  background: #eef0e2;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--forest);
+}
+.cart-empty { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.cart-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.cart-items li {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+.cart-items h4 {
+  margin: 0;
+  font: 600 15px "DM Sans", sans-serif;
+  color: var(--deep);
+}
+.cart-meta { font-size: 12px; color: var(--muted); }
+.cart-line-price {
+  font: 600 16px "Playfair Display", serif;
+  color: var(--forest);
+  text-align: right;
+}
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+.cart-qty button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--forest);
+}
+.cart-qty span { min-width: 22px; text-align: center; font-weight: 700; }
+.cart-remove {
+  border: 0;
+  background: none;
+  color: #b94747;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+}
+.cart-foot {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.cart-total small { font-size: 10px; letter-spacing: 1px; color: var(--muted); }
+.cart-total strong {
+  font: 600 26px "Playfair Display", serif;
+  color: var(--forest);
+}
+.cart-send { width: 100%; justify-content: space-between; }
+.cart-clear {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  margin-top: 12px;
+  text-decoration: underline;
+}
+.cart-note { font-size: 11px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+/* Toast di conferma */
+.cart-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: var(--forest);
+  color: #fffdf4;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.cart-toast.show { opacity: 1; }
+
+@media (max-width: 700px) {
+  .cart-button { padding: 10px 13px; font-size: 11px; }
+}
