@@ -158,7 +158,8 @@
     }).join("\n");
     var message = "Ciao Vivaio Siracusa, vorrei ordinare:\n" + lines +
       "\n\nTotale indicativo: " + euro(cartTotal()) +
-      "\n\nPotete confermarmi disponibilit\u00e0, costi e tempi di consegna a domicilio?";
+      "\nComune di consegna: " +
+      "\n\nPotete confermarmi disponibilit\u00e0, costo e giorno di consegna?";
     window.open(WA_BASE + encodeURIComponent(message), "_blank");
   });
 

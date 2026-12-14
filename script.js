@@ -282,7 +282,9 @@ document.getElementById("order-button").addEventListener("click", () => {
 • Prezzo unitario: ${euro(size.price)}
 • Totale indicativo: ${euro(size.price * qty)}
 
-Potete confermarmi disponibilità e modalità di consegna?`;
+Comune di consegna: 
+
+Potete confermarmi disponibilità, costo e giorno di consegna?`;
 
   window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank");
 });
