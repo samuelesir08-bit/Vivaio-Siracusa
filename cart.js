@@ -159,6 +159,9 @@
     var message = "Ciao Vivaio Siracusa, vorrei ordinare:\n" + lines +
       "\n\nTotale indicativo: " + euro(cartTotal()) +
       "\nComune di consegna: " +
+      "\nSpazio (balcone/terrazzo/giardino): " +
+      "\n\u00c8 un regalo? s\u00ec/no" +
+      "\nVi allego qui una foto dello spazio (se serve consiglio)." +
       "\n\nPotete confermarmi disponibilit\u00e0, costo e giorno di consegna?";
     window.open(WA_BASE + encodeURIComponent(message), "_blank");
   });

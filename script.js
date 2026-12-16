@@ -195,7 +195,7 @@ function plantArt(product) {
   return `<img class="catalog-photo"
     src="images/varieties/${slug}.PNG"
     alt="${product.name}"
-    loading="lazy"
+    loading="lazy" decoding="async"
     onerror="this.style.display='none'">`;
 }
 
@@ -220,8 +220,8 @@ function renderProducts() {
         <span class="card-category">${p.category.toUpperCase()}</span>
         <h3>${p.name}</h3>
         <div class="card-bottom">
-          <span class="availability-note">Disponibilità da confermare</span>
-          <strong>Chiedi disponibilità <span class="card-arrow">↗</span></strong>
+          <span class="availability-note">da <strong>${euro(Math.min(...p.sizes.map(x => x.price)))}</strong> · ${p.sizes.length} formati</span>
+          <strong>Vedi formati <span class="card-arrow">↗</span></strong>
         </div>
       </div>
     </article>`).join("");
@@ -283,6 +283,9 @@ document.getElementById("order-button").addEventListener("click", () => {
 • Totale indicativo: ${euro(size.price * qty)}
 
 Comune di consegna: 
+Spazio (balcone/terrazzo/giardino): 
+È un regalo? sì/no
+Vi allego qui una foto dello spazio (se serve consiglio).
 
 Potete confermarmi disponibilità, costo e giorno di consegna?`;
 
