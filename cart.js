@@ -179,6 +179,30 @@
     cartButton.addEventListener("click", openCart);
     if (headerCta) header.insertBefore(cartButton, headerCta);
     else header.appendChild(cartButton);
+    /* Galleggiante solo dopo l'ingresso nel catalogo: il bottone viene
+       spostato nel body (l'header ha backdrop-filter, che rende fixed
+       relativo all'header) e rimesso al suo posto tornando in alto. */
+    var catalog = document.getElementById("catalogo");
+    var floating = false;
+    function setFloating(on) {
+      if (on === floating) return;
+      floating = on;
+      if (on) {
+        document.body.appendChild(cartButton);
+        cartButton.classList.add("is-floating");
+      } else {
+        cartButton.classList.remove("is-floating");
+        if (headerCta) header.insertBefore(cartButton, headerCta);
+        else header.appendChild(cartButton);
+      }
+    }
+    function onScroll() {
+      if (!catalog) { setFloating(window.scrollY > window.innerHeight * 0.8); return; }
+      setFloating(catalog.getBoundingClientRect().top <= window.innerHeight * 0.55);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
   } else if (document.getElementById("cart-open")) {
     document.getElementById("cart-open").addEventListener("click", openCart);
   }
