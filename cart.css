@@ -207,3 +207,11 @@
 @media (max-width: 700px) {
   .cart-button { padding: 10px 13px; font-size: 11px; }
 }
+
+/* Tasto Lista galleggiante: sempre raggiungibile scorrendo il catalogo */
+.cart-button {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 65;
+}
